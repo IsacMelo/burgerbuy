@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burger Buy · Hambúrguer artesanal</title>
+    <meta name="description" content="Cardápio e pedidos do Burger Buy: hambúrgueres, combos, porções, bebidas e sobremesas.">
+    <meta name="theme-color" content="#171717">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="dados.js"></script>
+    <script defer src="icones.js"></script>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <a class="pular" href="#cardapio">Ir para o cardápio</a>
+
+    <header class="topo">
+        <a class="marca" href="#inicio" aria-label="Burger Buy, início">
+            <span class="logo" aria-hidden="true"></span>
+            <span class="marca-nome">Burger Buy</span>
+        </a>
+        <nav aria-label="Principal">
+            <ul>
+                <li><a href="#cardapio">Cardápio</a></li>
+                <li><a href="#promocoes">Promoções</a></li>
+                <li><a href="#suporte">Suporte</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <section class="hero escuro" aria-labelledby="titulo-hero">
+            <div class="miolo hero-miolo">
+                <div class="hero-texto">
+                    <p class="selo" id="selo-entrega" hidden>Entrega grátis</p>
+                    <h1 id="titulo-hero">Hambúrguer artesanal, do jeito que você gosta.</h1>
+                    <p class="lead">Escolha, monte seu pedido e receba quentinho.</p>
+                    <a class="btn btn-laranja" href="#cardapio">Ver cardápio</a>
+                </div>
+                <div class="hero-arte" id="hero-icone" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <section id="promocoes" class="promo escuro" aria-labelledby="titulo-promo" hidden>
+            <div class="miolo">
+                <h2 class="titulo" id="titulo-promo">Promoções</h2>
+                <p class="sub">Itens com preço reduzido.</p>
+                <ul class="lista" id="lista-promocoes"></ul>
+            </div>
+        </section>
+
+        <div class="miolo loja">
+            <section id="cardapio" aria-labelledby="titulo-cardapio">
+                <h2 class="titulo" id="titulo-cardapio">Cardápio</h2>
+                <div class="categorias-barra">
+                    <div class="categorias" id="categorias" role="group" aria-label="Categorias do cardápio"></div>
+                </div>
+                <ul class="lista" id="lista-produtos"></ul>
+                <noscript><p>Ative o JavaScript para ver o cardápio e fazer pedidos.</p></noscript>
+            </section>
+
+            <aside class="carrinho" id="carrinho" aria-labelledby="titulo-carrinho">
+                <div class="carrinho-topo">
+                    <h2 class="titulo" id="titulo-carrinho">Seu pedido</h2>
+                    <a class="voltar" href="#cardapio">Continuar escolhendo</a>
+                </div>
+
+                <div class="modos" role="group" aria-label="Como receber o pedido">
+                    <button type="button" class="modo" data-modo="Retirada" aria-pressed="true">Retirada</button>
+                    <button type="button" class="modo" data-modo="Delivery" aria-pressed="false">Delivery</button>
+                </div>
+
+                <ul class="itens" id="itens-carrinho"></ul>
+
+                <form class="cupom" id="form-cupom" novalidate>
+                    <label class="so-leitor" for="cupom">Cupom de desconto</label>
+                    <input id="cupom" name="cupom" type="text" placeholder="Código do cupom" autocomplete="off" autocapitalize="characters" spellcheck="false">
+                    <button type="submit" class="btn btn-contorno">Aplicar</button>
+                </form>
+                <p class="msg" id="msg-cupom" role="status"></p>
+
+                <dl class="totais">
+                    <div class="linha"><dt>Subtotal</dt><dd id="subtotal">R$ 0,00</dd></div>
+                    <div class="linha" id="linha-entrega" hidden><dt>Entrega</dt><dd id="entrega">R$ 0,00</dd></div>
+                    <div class="linha desconto" id="linha-entrega-gratis" hidden><dt>Entrega grátis</dt><dd id="entrega-gratis">R$ 0,00</dd></div>
+                    <div class="linha desconto" id="linha-cupom" hidden><dt id="rotulo-cupom">Cupom</dt><dd id="desconto">R$ 0,00</dd></div>
+                    <div class="linha total"><dt>Total</dt><dd id="total">R$ 0,00</dd></div>
+                </dl>
+
+                <button type="button" class="btn btn-escuro" id="finalizar" disabled>Finalizar pedido</button>
+                <button type="button" class="btn-texto" id="limpar" disabled>Limpar carrinho</button>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="rodape escuro" id="suporte">
+        <div class="miolo rodape-miolo">
+            <p class="marca-nome">Burger Buy</p>
+            <section aria-labelledby="titulo-suporte">
+                <h2 id="titulo-suporte">Suporte</h2>
+                <div id="contato"></div>
+            </section>
+            <p class="aviso" id="aviso-prototipo" hidden>Protótipo: os pedidos ainda não chegam à hamburgueria.</p>
+        </div>
+    </footer>
+
+    <!-- resumo flutuante do carrinho (só aparece em telas pequenas) -->
+    <div class="barra escuro" id="barra-carrinho">
+        <span class="barra-texto" id="barra-resumo">Carrinho · 0 itens · R$ 0,00</span>
+        <a href="#carrinho" class="btn btn-laranja">Ver carrinho</a>
+    </div>
+
+    <!-- avisos para leitores de tela -->
+    <p class="so-leitor" id="anuncio" aria-live="polite"></p>
+
+    <dialog id="dialogo" aria-labelledby="titulo-dialogo">
+        <div class="dialogo-corpo">
+            <h2 id="titulo-dialogo">Finalizar pedido</h2>
+
+            <form id="form-pedido" novalidate>
+                <p class="dialogo-resumo" id="dialogo-resumo"></p>
+                <div class="campo">
+                    <label for="nome">Seu nome</label>
+                    <input id="nome" name="nome" type="text" autocomplete="name" required>
+                </div>
+                <div class="campo" id="campo-endereco" hidden>
+                    <label for="endereco">Endereço de entrega</label>
+                    <textarea id="endereco" name="endereco" rows="2" autocomplete="street-address"></textarea>
+                </div>
+                <p class="erro" id="erro-form" role="alert"></p>
+                <div class="acoes">
+                    <button type="button" class="btn btn-contorno" data-fechar>Voltar</button>
+                    <button type="submit" class="btn btn-escuro" id="btn-enviar">Copiar resumo</button>
+                </div>
+            </form>
+
+            <div id="dialogo-pronto" hidden>
+                <p id="pronto-texto"></p>
+                <label class="so-leitor" for="texto-resumo">Resumo do pedido</label>
+                <textarea id="texto-resumo" rows="9" readonly></textarea>
+                <div class="acoes">
+                    <button type="button" class="btn btn-contorno" data-fechar>Fechar</button>
+                    <button type="button" class="btn btn-escuro" data-novo>Novo pedido</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+</body>
+</html>
